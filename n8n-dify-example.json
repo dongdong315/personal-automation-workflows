@@ -1,0 +1,72 @@
+{
+  "name": "Dify 对话调用示例",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6a1b2c3d-0001-4000-8000-000000000001",
+      "name": "手动触发",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost/v1/chat-messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 在这里粘贴Dify应用的API-KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputs\": {},\n  \"query\": \"你好，简单介绍一下你自己\",\n  \"response_mode\": \"blocking\",\n  \"user\": \"n8n-user\"\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "6a1b2c3d-0001-4000-8000-000000000002",
+      "name": "调用 Dify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        40,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "手动触发": {
+      "main": [
+        [
+          {
+            "node": "调用 Dify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "6a1b2c3d-0001-4000-8000-00000000000f",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
